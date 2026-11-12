@@ -1,0 +1,21 @@
+<header>
+  <a class="marca" routerLink="/publicaciones">
+    <img src="favicon.png" alt="" />
+    <span>Camaradas</span>
+  </a>
+
+  <nav>
+    <a routerLink="/publicaciones" routerLinkActive="activo">Publicaciones</a>
+    <a routerLink="/mi-perfil" routerLinkActive="activo">Mi perfil</a>
+
+    @if (authS.usuarioActual(); as usuario) {
+      <button class="usuario" (click)="authS.cerrarSesion()" title="Cerrar sesión">
+        <img [src]="usuario.imagenPerfil" alt="" />
+        <span>Salir</span>
+      </button>
+    } @else {
+      <a routerLink="/auth/login" routerLinkActive="activo">Ingresar</a>
+      <a class="boton boton-primario" routerLink="/auth/register">Registrarme</a>
+    }
+  </nav>
+</header>

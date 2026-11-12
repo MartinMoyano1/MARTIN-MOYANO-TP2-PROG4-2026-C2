@@ -1,0 +1,4 @@
+// Producción por defecto (ng build). Reemplazar por la URL real del back en Render.
+export const environment = {
+  API_URL: 'https://red-social-api.onrender.com',
+};

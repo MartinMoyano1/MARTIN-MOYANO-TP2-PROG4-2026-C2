@@ -1,0 +1,45 @@
+.tarjeta {
+  width: 100%;
+  max-width: 420px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  margin-bottom: 0.5rem;
+}
+
+header h1 {
+  font-size: 1.9rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p,
+.pie {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+form .boton {
+  margin-top: 0.5rem;
+}
+
+.pie {
+  text-align: center;
+  margin-top: 1.25rem;
+}

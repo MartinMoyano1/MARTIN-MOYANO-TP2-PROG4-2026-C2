@@ -1,0 +1,16 @@
+@if (loadingS.cargando()) {
+  <div class="barra-carga" role="progressbar" aria-label="Cargando"></div>
+}
+@if (loadingS.lento()) {
+  <div class="aviso-lento" role="status">
+    El servidor se está iniciando, puede tardar hasta un minuto...
+  </div>
+}
+
+<app-navbar />
+
+<main>
+  <router-outlet />
+</main>
+
+<app-modal-global />

@@ -1,0 +1,98 @@
+<section class="contenedor aparecer">
+  @if (authS.usuarioActual(); as usuario) {
+    <article class="tarjeta perfil">
+      <img [src]="usuario.imagenPerfil" [alt]="'Foto de ' + usuario.nombre" />
+
+      <div class="datos">
+        <h1>{{ usuario.nombre }} {{ usuario.apellido }}</h1>
+        <p class="usuario">&#64;{{ usuario.nombreUsuario }}</p>
+        <span class="etiqueta">{{ usuario.perfil }}</span>
+      </div>
+
+      <p class="descripcion">{{ usuario.descripcion }}</p>
+
+      <dl>
+        <div>
+          <dt>Nombre</dt>
+          <dd>{{ usuario.nombre }}</dd>
+        </div>
+        <div>
+          <dt>Apellido</dt>
+          <dd>{{ usuario.apellido }}</dd>
+        </div>
+        <div>
+          <dt>Correo</dt>
+          <dd>{{ usuario.correo }}</dd>
+        </div>
+        <div>
+          <dt>Nombre de usuario</dt>
+          <dd>{{ usuario.nombreUsuario }}</dd>
+        </div>
+        <div>
+          <dt>Fecha de nacimiento</dt>
+          <dd>{{ usuario.fechaNacimiento | date: 'dd/MM/yyyy' : 'UTC' }}</dd>
+        </div>
+        <div>
+          <dt>Perfil</dt>
+          <dd class="capitalizar">{{ usuario.perfil }}</dd>
+        </div>
+      </dl>
+    </article>
+
+    <h2 class="titulo-seccion">Mis últimas publicaciones</h2>
+
+    @if (cargando()) {
+      <p class="vacio">Cargando tus publicaciones...</p>
+    } @else if (error()) {
+      <div class="tarjeta vacio">
+        <p>{{ error() }}</p>
+        <button class="boton boton-secundario" (click)="cargarUltimas()">Reintentar</button>
+      </div>
+    } @else if (ultimas().length === 0) {
+      <div class="tarjeta vacio">
+        <p>Todavía no publicaste nada.</p>
+        <a class="boton boton-primario" routerLink="/publicaciones">Crear mi primera publicación</a>
+      </div>
+    } @else {
+      <div class="lista">
+        @for (item of ultimas(); track item.publicacion._id) {
+          <div class="bloque">
+            <app-publicacion [publicacion]="item.publicacion" (eliminada)="cargarUltimas()" />
+
+            <div class="comentarios">
+              <h4>Comentarios ({{ item.totalComentarios }})</h4>
+              @for (comentario of item.comentarios; track comentario._id) {
+                <div class="comentario">
+                  <img [src]="comentario.usuario.imagenPerfil" alt="" />
+                  <div>
+                    <p class="cabecera">
+                      <strong>&#64;{{ comentario.usuario.nombreUsuario }}</strong>
+                      <span>{{ comentario.createdAt | date: "d 'de' MMM, HH:mm" }}</span>
+                      @if (comentario.modificado) {
+                        <span class="editado">(editado)</span>
+                      }
+                    </p>
+                    <p>{{ comentario.mensaje }}</p>
+                  </div>
+                </div>
+              } @empty {
+                <p class="sin-comentarios">Esta publicación todavía no tiene comentarios.</p>
+              }
+              @if (item.totalComentarios > item.comentarios.length) {
+                <p class="sin-comentarios">
+                  y {{ item.totalComentarios - item.comentarios.length }} comentarios más...
+                </p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  } @else {
+    <div class="tarjeta sin-sesion">
+      <h2>No iniciaste sesión</h2>
+      <p>Ingresá para ver los datos de tu perfil.</p>
+      <a class="boton boton-primario" routerLink="/auth/login">Ingresar</a>
+    </div>
+  }
+</section>

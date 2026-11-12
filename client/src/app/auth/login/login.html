@@ -1,0 +1,33 @@
+<section class="pantalla-centrada aparecer">
+  <div class="tarjeta">
+    <header>
+      <img src="favicon.png" alt="" />
+      <h1>Camaradas</h1>
+      <p>Ingresá a tu cuenta</p>
+    </header>
+
+    <form [formGroup]="formulario" (ngSubmit)="ingresar()" novalidate>
+      <app-campo-input
+        idCampo="identificador"
+        label="Correo o nombre de usuario"
+        placeholder="nombre@correo.com o usuario"
+        [control]="formulario.controls.identificador"
+      />
+
+      <app-campo-input
+        idCampo="contrasena"
+        label="Contraseña"
+        type="password"
+        placeholder="Mínimo 8 caracteres"
+        [mensajePatron]="mensajeContrasena"
+        [control]="formulario.controls.contrasena"
+      />
+
+      <button class="boton boton-primario" type="submit" [disabled]="cargando()">
+        {{ cargando() ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+    </form>
+
+    <p class="pie">¿No tenés cuenta? <a routerLink="/auth/register">Registrate</a></p>
+  </div>
+</section>

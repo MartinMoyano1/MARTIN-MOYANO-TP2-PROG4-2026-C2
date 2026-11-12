@@ -1,0 +1,46 @@
+<div class="tarjeta">
+  @if (!abierto()) {
+    <button class="abrir" (click)="abierto.set(true)">¿Qué querés compartir hoy?</button>
+  } @else {
+    <form [formGroup]="formulario" (ngSubmit)="publicar()" novalidate>
+      <app-campo-input
+        idCampo="titulo"
+        label="Título"
+        placeholder="Un título corto"
+        [control]="formulario.controls.titulo"
+      />
+      <app-campo-input
+        idCampo="mensaje"
+        label="Mensaje"
+        type="textarea"
+        placeholder="Escribí tu publicación..."
+        [control]="formulario.controls.mensaje"
+      />
+
+      @if (vistaPrevia()) {
+        <div class="vista-previa">
+          <img [src]="vistaPrevia()" alt="Vista previa de la imagen" />
+          <button type="button" class="boton boton-secundario" (click)="quitarImagen()">
+            Quitar imagen
+          </button>
+        </div>
+      }
+      @if (errorImagen()) {
+        <span class="mensaje-error">{{ errorImagen() }}</span>
+      }
+
+      <div class="acciones">
+        <label class="boton boton-secundario" for="imagenPublicacion">
+          {{ imagen() ? 'Cambiar imagen' : 'Agregar imagen (opcional)' }}
+        </label>
+        <input id="imagenPublicacion" type="file" accept="image/*" (change)="seleccionarImagen($event)" />
+
+        <span class="espacio"></span>
+        <button type="button" class="boton boton-secundario" (click)="abierto.set(false)">Cancelar</button>
+        <button type="submit" class="boton boton-primario" [disabled]="enviando()">
+          {{ enviando() ? 'Publicando...' : 'Publicar' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

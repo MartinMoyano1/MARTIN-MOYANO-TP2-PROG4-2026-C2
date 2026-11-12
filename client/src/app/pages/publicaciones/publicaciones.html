@@ -1,0 +1,71 @@
+<section class="contenedor aparecer">
+  <div class="encabezado">
+    <div>
+      <h1>Publicaciones</h1>
+      <p class="subtitulo">Lo último que compartieron tus camaradas.</p>
+    </div>
+
+    @if (authS.usuarioActual()) {
+      <div class="orden" role="group" aria-label="Ordenar publicaciones">
+        <button [class.activo]="orden() === 'fecha'" (click)="cambiarOrden('fecha')">
+          Más recientes
+        </button>
+        <button [class.activo]="orden() === 'meGusta'" (click)="cambiarOrden('meGusta')">
+          Más gustadas
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (!authS.usuarioActual()) {
+    <div class="tarjeta estado">
+      <span class="icono">🔒</span>
+      <h2>Iniciá sesión para ver las publicaciones</h2>
+      <a class="boton boton-primario" routerLink="/auth/login">Ingresar</a>
+    </div>
+  } @else {
+    <app-nueva-publicacion (creada)="alCrear()" />
+
+    @if (error()) {
+      <div class="tarjeta estado">
+        <span class="icono">⚠️</span>
+        <h2>{{ error() }}</h2>
+        <button class="boton boton-secundario" (click)="cargar()">Reintentar</button>
+      </div>
+    } @else if (cargando() && publicaciones().length === 0) {
+      <p class="cargando">Cargando publicaciones...</p>
+    } @else if (publicaciones().length === 0) {
+      <div class="tarjeta estado">
+        <span class="icono">📭</span>
+        <h2>Todavía no hay publicaciones</h2>
+        <p>¡Sé el primero en compartir algo!</p>
+      </div>
+    } @else {
+      <div class="lista" [class.atenuada]="cargando()">
+        @for (publicacion of publicaciones(); track publicacion._id) {
+          <app-publicacion [publicacion]="publicacion" (eliminada)="alEliminar()" />
+        }
+      </div>
+
+      @if (totalPaginas() > 1) {
+        <nav class="paginacion" aria-label="Paginación">
+          <button
+            class="boton boton-secundario"
+            [disabled]="pagina() === 1 || cargando()"
+            (click)="irAPagina(pagina() - 1)"
+          >
+            ← Anterior
+          </button>
+          <span>Página {{ pagina() }} de {{ totalPaginas() }}</span>
+          <button
+            class="boton boton-secundario"
+            [disabled]="pagina() === totalPaginas() || cargando()"
+            (click)="irAPagina(pagina() + 1)"
+          >
+            Siguiente →
+          </button>
+        </nav>
+      }
+    }
+  }
+</section>

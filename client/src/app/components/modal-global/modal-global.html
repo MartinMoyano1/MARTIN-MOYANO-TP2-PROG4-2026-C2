@@ -1,0 +1,30 @@
+@if (modalS.modalActual(); as modal) {
+  <div class="fondo" (click)="modalS.descartar()">
+    <div
+      role="dialog"
+      aria-modal="true"
+      [class]="'modal tarjeta ' + modal.tipo"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="icono">
+        @switch (modal.tipo) {
+          @case ('exito') { ✓ }
+          @case ('error') { ! }
+          @case ('confirmar') { ? }
+          @default { i }
+        }
+      </div>
+      <h3>{{ modal.titulo }}</h3>
+      <p>{{ modal.mensaje }}</p>
+
+      <div class="acciones">
+        @if (modal.tipo === 'confirmar') {
+          <button class="boton boton-secundario" (click)="modalS.descartar()">Cancelar</button>
+        }
+        <button class="boton boton-primario" (click)="modalS.cerrar()">
+          {{ modal.textoBoton ?? 'Aceptar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

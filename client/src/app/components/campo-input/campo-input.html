@@ -1,0 +1,26 @@
+<div class="campo">
+  <label [for]="idCampo()">{{ label() }}</label>
+
+  @if (type() === 'textarea') {
+    <textarea
+      class="entrada"
+      [id]="idCampo()"
+      [formControl]="control()"
+      [placeholder]="placeholder()"
+      [class.invalida]="mensajeError()"
+    ></textarea>
+  } @else {
+    <input
+      class="entrada"
+      [id]="idCampo()"
+      [type]="type()"
+      [formControl]="control()"
+      [placeholder]="placeholder()"
+      [class.invalida]="mensajeError()"
+    />
+  }
+
+  @if (mensajeError()) {
+    <span class="mensaje-error">{{ mensajeError() }}</span>
+  }
+</div>

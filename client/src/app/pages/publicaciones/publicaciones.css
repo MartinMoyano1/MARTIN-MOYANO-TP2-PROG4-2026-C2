@@ -1,0 +1,88 @@
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.subtitulo {
+  color: var(--text-secondary);
+}
+
+.orden {
+  display: flex;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.2rem;
+}
+
+.orden button {
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.orden button.activo {
+  background: var(--accent-gradient);
+  color: white;
+}
+
+app-nueva-publicacion {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: opacity 0.2s;
+}
+
+.lista.atenuada {
+  opacity: 0.5;
+}
+
+.estado {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+}
+
+.estado .icono {
+  font-size: 2.5rem;
+}
+
+.estado p,
+.cargando {
+  color: var(--text-muted);
+}
+
+.cargando {
+  text-align: center;
+  padding: 2rem;
+}
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  color: var(--text-secondary);
+}
+
+.paginacion .boton {
+  padding: 0.55rem 1.1rem;
+}

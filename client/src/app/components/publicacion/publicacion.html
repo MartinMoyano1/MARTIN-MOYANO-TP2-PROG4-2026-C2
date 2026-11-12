@@ -1,0 +1,35 @@
+<article class="tarjeta">
+  <header>
+    <img class="avatar" [src]="datos().usuario.imagenPerfil" alt="" />
+    <div>
+      <strong>{{ datos().usuario.nombre }} {{ datos().usuario.apellido }}</strong>
+      <span class="meta">
+        &#64;{{ datos().usuario.nombreUsuario }} · {{ datos().createdAt | date: "d 'de' MMMM, HH:mm" }}
+      </span>
+    </div>
+
+    @if (esMia()) {
+      <button class="eliminar" (click)="eliminar()" title="Eliminar publicación">Eliminar</button>
+    }
+  </header>
+
+  <h3>{{ datos().titulo }}</h3>
+  <p class="mensaje">{{ datos().mensaje }}</p>
+
+  @if (datos().imagenUrl) {
+    <img class="imagen" [src]="datos().imagenUrl" [alt]="datos().titulo" loading="lazy" />
+  }
+
+  <footer>
+    <button
+      class="me-gusta"
+      [class.activo]="meGustaDado()"
+      [disabled]="procesando()"
+      (click)="alternarMeGusta()"
+      [attr.aria-pressed]="meGustaDado()"
+    >
+      <span class="corazon">{{ meGustaDado() ? '♥' : '♡' }}</span>
+      {{ datos().cantidadMeGusta }} me gusta
+    </button>
+  </footer>
+</article>

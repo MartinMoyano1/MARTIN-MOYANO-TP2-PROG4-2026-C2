@@ -1,0 +1,77 @@
+<section class="pantalla-centrada aparecer">
+  <div class="tarjeta">
+    <header>
+      <h1>Creá tu cuenta</h1>
+      <p>Sumate a Camaradas</p>
+    </header>
+
+    <form [formGroup]="formulario" (ngSubmit)="registrar()" novalidate>
+      <div class="foto">
+        <img [src]="vistaPrevia()" alt="Vista previa de la foto de perfil" />
+        <label class="boton boton-secundario" for="imagenPerfil">Elegir foto de perfil</label>
+        <input id="imagenPerfil" type="file" accept="image/*" (change)="seleccionarImagen($event)" />
+        @if (errorImagen()) {
+          <span class="mensaje-error">{{ errorImagen() }}</span>
+        }
+      </div>
+
+      <div class="fila">
+        <app-campo-input idCampo="nombre" label="Nombre" [control]="formulario.controls.nombre" />
+        <app-campo-input idCampo="apellido" label="Apellido" [control]="formulario.controls.apellido" />
+      </div>
+
+      <app-campo-input
+        idCampo="correo"
+        label="Correo electrónico"
+        type="email"
+        placeholder="nombre@correo.com"
+        [control]="formulario.controls.correo"
+      />
+
+      <div class="fila">
+        <app-campo-input
+          idCampo="nombreUsuario"
+          label="Nombre de usuario"
+          [control]="formulario.controls.nombreUsuario"
+        />
+        <app-campo-input
+          idCampo="fechaNacimiento"
+          label="Fecha de nacimiento"
+          type="date"
+          [control]="formulario.controls.fechaNacimiento"
+        />
+      </div>
+
+      <div class="fila">
+        <app-campo-input
+          idCampo="contrasena"
+          label="Contraseña"
+          type="password"
+          placeholder="Mínimo 8 caracteres"
+          [mensajePatron]="mensajeContrasena"
+          [control]="formulario.controls.contrasena"
+        />
+        <app-campo-input
+          idCampo="repetirContrasena"
+          label="Repetir contraseña"
+          type="password"
+          [control]="formulario.controls.repetirContrasena"
+        />
+      </div>
+
+      <app-campo-input
+        idCampo="descripcion"
+        label="Descripción breve"
+        type="textarea"
+        placeholder="Contanos algo sobre vos"
+        [control]="formulario.controls.descripcion"
+      />
+
+      <button class="boton boton-primario" type="submit" [disabled]="cargando()">
+        {{ cargando() ? 'Creando cuenta...' : 'Registrarme' }}
+      </button>
+    </form>
+
+    <p class="pie">¿Ya tenés cuenta? <a routerLink="/auth/login">Ingresá</a></p>
+  </div>
+</section>

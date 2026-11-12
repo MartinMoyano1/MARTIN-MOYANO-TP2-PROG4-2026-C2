@@ -1,0 +1,52 @@
+main {
+  padding-top: 64px; /* alto del navbar fijo */
+}
+
+/* Barra de carga global arriba de todo (servicio Loading) */
+.barra-carga {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  overflow: hidden;
+  background: var(--primary-glow);
+}
+
+.barra-carga::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--accent-gradient);
+  animation: avanzar 1s ease-in-out infinite;
+}
+
+.aviso-lento {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  max-width: calc(100% - 2rem);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  border: 1px solid var(--primary);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes avanzar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-carga::after {
+    animation: none;
+    width: 100%;
+  }
+}

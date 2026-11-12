@@ -1,0 +1,7 @@
+:host {
+  display: block;
+}
+
+.mensaje-error {
+  animation: aparecer 0.25s ease both;
+}

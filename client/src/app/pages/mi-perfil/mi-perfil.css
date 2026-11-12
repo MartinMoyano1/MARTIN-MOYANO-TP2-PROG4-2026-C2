@@ -1,0 +1,135 @@
+.perfil {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+}
+
+.perfil > img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  box-shadow: 0 0 24px var(--primary-glow);
+}
+
+.usuario,
+dt,
+.sin-comentarios,
+.cabecera span {
+  color: var(--text-muted);
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.1rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--primary);
+  color: var(--secondary);
+  font-size: 0.8rem;
+}
+
+.etiqueta,
+.capitalizar {
+  text-transform: capitalize;
+}
+
+.descripcion,
+dl {
+  grid-column: 1 / -1;
+}
+
+.descripcion {
+  color: var(--text-secondary);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+dt {
+  font-size: 0.8rem;
+}
+
+dd {
+  overflow-wrap: anywhere;
+}
+
+.titulo-seccion {
+  margin: 2.5rem 0 1rem;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.comentarios {
+  margin: 0.5rem 0 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.comentarios h4 {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.comentario {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.comentario img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.editado {
+  font-style: italic;
+}
+
+.sin-comentarios {
+  font-size: 0.88rem;
+}
+
+.vacio,
+.sin-sesion {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 520px) {
+  .perfil {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .comentarios {
+    margin-left: 0.5rem;
+  }
+}
