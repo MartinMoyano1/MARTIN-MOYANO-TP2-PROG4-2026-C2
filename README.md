@@ -21,6 +21,19 @@ Aplicación dividida en dos proyectos:
 - **Back**: alta de publicaciones, listado con orden, filtro por usuario y paginación (offset/limit), baja lógica (autor o administrador), me gusta (uno por usuario) y comentarios.
 - **Extras**: health check (`/health`), límite de pedidos (ThrottlerModule), logger con interceptor y barra de carga global.
 
+### Sprint 3
+- **Página publicación** (`/publicaciones/:id`): la publicación en grande con sus comentarios, escribir comentarios, "Cargar más" (sin perder los anteriores) y editar los propios (quedan marcados como editados).
+- **Página cargando**: al abrir la app valida el token con `POST /auth/autorizar` y redirige a publicaciones o al login.
+- **Sesión**: el token (15 minutos) se guarda en el navegador; a los 10 minutos un modal pregunta si se quiere extender la sesión (`POST /auth/refrescar`). Un 401 lleva al login. Guards: solo se accede logueado.
+- **Back**: comentarios (alta, listado paginado, edición), rutas `autorizar` y `refrescar`.
+
+### Sprint 4
+- **Administrador**: puede dar de baja cualquier publicación (y sus comentarios dejan de estar disponibles).
+- **Dashboard/usuarios**: listado, alta con perfil a elección (radio buttons) y habilitar / deshabilitar. Un usuario deshabilitado no puede ingresar y se le avisa.
+- **Dashboard/estadísticas**: gráficos de barras, líneas y torta (Chart.js), cada uno con su lapso de tiempo.
+- **PWA** (service worker + manifest), **3 pipes propios** (`tiempoRelativo`, `plural`, `nombreCompleto`) y **3 directivas propias** (`appImagenRespaldo`, `appAutoFoco`, `*appSiAdmin`).
+- **Back**: `AdminGuard` (403 si el token no es de un administrador), rutas de usuarios y de estadísticas.
+
 ## API
 
 | Método | Ruta | Descripción | Respuestas |
@@ -38,8 +51,17 @@ Aplicación dividida en dos proyectos:
 | GET | `/publicaciones/:id/comentarios?offset=&limit=` | Comentarios (más recientes primero) | 200 · 404 |
 | POST | `/publicaciones/:id/comentarios` | `{ mensaje }` | 201 · 400 · 404 |
 | PUT | `/comentarios/:id` | Editar comentario (solo el autor) | 200 · 403 · 404 |
+| POST | `/auth/autorizar` | Valida el token y devuelve el usuario | 200 · 401 |
+| POST | `/auth/refrescar` | Token nuevo con la misma payload (15 min) | 200 · 401 |
+| GET | `/usuarios` | Listado de usuarios (admin) | 200 · 401 · 403 |
+| POST | `/usuarios` | Alta con perfil (multipart, admin) | 201 · 400 · 403 · 409 |
+| DELETE | `/usuarios/:id` | Deshabilitar (baja lógica, admin) | 200 · 400 · 403 · 404 |
+| POST | `/usuarios/:id/habilitar` | Habilitar (alta lógica, admin) | 200 · 403 · 404 |
+| GET | `/estadisticas/publicaciones-por-usuario?desde=&hasta=` | Gráfico de barras (admin) | 200 · 400 · 403 |
+| GET | `/estadisticas/comentarios-por-dia?desde=&hasta=` | Gráfico de líneas (admin) | 200 · 400 · 403 |
+| GET | `/estadisticas/comentarios-por-publicacion?desde=&hasta=` | Gráfico de torta (admin) | 200 · 400 · 403 |
 
-Las rutas de publicaciones, comentarios y usuarios requieren el token (`Authorization: Bearer <token>` o la cookie `token`).
+Las rutas de publicaciones, comentarios, usuarios y estadísticas requieren el token (`Authorization: Bearer <token>` o la cookie `token`). El primer administrador se define cambiando `perfil` a `administrador` en la base; después se pueden crear otros desde el dashboard.
 
 ## Correr en local
 

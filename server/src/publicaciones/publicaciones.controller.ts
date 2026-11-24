@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -20,6 +19,7 @@ import { TokenGuard } from '../auth/token/token.guard.js';
 import { UsuarioActual } from '../auth/usuario-actual.decorator.js';
 import type { PayloadToken } from '../auth/usuario-actual.decorator.js';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
+import { OPCIONES_IMAGEN } from '../cloudinary/opciones-imagen.js';
 
 @Controller('publicaciones')
 @UseGuards(TokenGuard) // todas las rutas requieren estar logueado
@@ -31,17 +31,7 @@ export class PublicacionesController {
 
   /** Alta: título, mensaje e imagen opcional (multipart/form-data). 201 Created */
   @Post()
-  @UseInterceptors(
-    FileInterceptor('imagen', {
-      limits: { fileSize: 1024 * 1024 * 2 },
-      fileFilter: (_req, archivo, cb) => {
-        if (!archivo.mimetype.startsWith('image/')) {
-          return cb(new BadRequestException('El archivo debe ser una imagen'), false);
-        }
-        cb(null, true);
-      },
-    }),
-  )
+  @UseInterceptors(FileInterceptor('imagen', OPCIONES_IMAGEN))
   async create(
     @Body() dto: CreatePublicacionDto,
     @UsuarioActual() usuario: PayloadToken,

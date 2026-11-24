@@ -46,6 +46,8 @@ export class ComentariosService {
   async update(comentarioId: string, usuarioId: string, mensaje: string) {
     const comentario = await this.comentarioModel.findById(comentarioId);
     if (!comentario) throw new NotFoundException('El comentario no existe');
+    // Si la publicación se dio de baja, sus comentarios dejan de estar disponibles (404)
+    await this.publicacionesService.findOneActiva(comentario.publicacion.toString());
     if (comentario.usuario.toString() !== usuarioId) {
       throw new ForbiddenException('Solo podés editar tus propios comentarios');
     }
