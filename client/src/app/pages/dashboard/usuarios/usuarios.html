@@ -1,0 +1,70 @@
+<section class="contenedor aparecer">
+  <nav class="pestanas" aria-label="Dashboard">
+    <a routerLink="/dashboard/usuarios" routerLinkActive="activa">Usuarios</a>
+    <a routerLink="/dashboard/estadisticas" routerLinkActive="activa">Estadísticas</a>
+  </nav>
+
+  <div class="encabezado">
+    <div>
+      <h1>Usuarios</h1>
+      <p class="subtitulo">
+        {{ usuarios().length | plural: 'usuario' }} · {{ habilitados() | plural: 'habilitado' }}
+      </p>
+    </div>
+    <button class="boton boton-primario" (click)="mostrarFormulario.set(!mostrarFormulario())">
+      {{ mostrarFormulario() ? 'Cerrar formulario' : '+ Nuevo usuario' }}
+    </button>
+  </div>
+
+  <!-- Se oculta con CSS (no con @if) para no perder lo escrito al cerrarlo -->
+  <div class="tarjeta formulario" [class.oculto]="!mostrarFormulario()">
+    <h2>Nuevo usuario</h2>
+    <app-formulario-usuario
+      [conPerfil]="true"
+      textoBoton="Crear usuario"
+      textoEnviando="Creando usuario..."
+      [enviando]="creando()"
+      (enviar)="crear($event)"
+    />
+  </div>
+
+  @if (error()) {
+    <div class="tarjeta estado">
+      <p>{{ error() }}</p>
+      <button class="boton boton-secundario" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else if (cargando() && usuarios().length === 0) {
+    <p class="estado">Cargando usuarios...</p>
+  } @else {
+    <ul class="lista">
+      @for (usuario of usuarios(); track usuario._id) {
+        <li class="tarjeta usuario" [class.deshabilitado]="!usuario.habilitado">
+          <img [src]="usuario.imagenPerfil" alt="" appImagenRespaldo />
+          <div class="datos">
+            <strong>{{ usuario | nombreCompleto }}</strong>
+            <span>&#64;{{ usuario.nombreUsuario }} · {{ usuario.correo }}</span>
+            <span class="alta">Alta: {{ usuario.createdAt | date: 'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="etiquetas">
+            <span class="etiqueta" [class.admin]="usuario.perfil === 'administrador'">{{ usuario.perfil }}</span>
+            <span class="etiqueta" [class.baja]="!usuario.habilitado">
+              {{ usuario.habilitado ? 'Habilitado' : 'Deshabilitado' }}
+            </span>
+          </div>
+          @if (usuario._id !== miId()) {
+            <button
+              class="boton"
+              [class.boton-secundario]="usuario.habilitado"
+              [class.boton-primario]="!usuario.habilitado"
+              (click)="cambiarEstado(usuario)"
+            >
+              {{ usuario.habilitado ? 'Deshabilitar' : 'Habilitar' }}
+            </button>
+          } @else {
+            <span class="vos">Vos</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

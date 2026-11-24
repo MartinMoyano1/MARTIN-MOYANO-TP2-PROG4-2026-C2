@@ -22,54 +22,7 @@ header p,
   font-size: 0.95rem;
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
-.fila {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.foto {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.foto img {
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--primary);
-  box-shadow: 0 0 20px var(--primary-glow);
-}
-
-.foto .boton {
-  padding: 0.5rem 1.1rem;
-  font-size: 0.85rem;
-}
-
-.foto input[type='file'] {
-  display: none;
-}
-
-form > .boton {
-  margin-top: 0.5rem;
-}
-
 .pie {
   text-align: center;
   margin-top: 1.25rem;
-}
-
-@media (max-width: 520px) {
-  .fila {
-    grid-template-columns: 1fr;
-  }
 }

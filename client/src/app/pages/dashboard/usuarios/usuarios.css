@@ -1,0 +1,138 @@
+.contenedor {
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pestanas {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pestanas a {
+  padding: 0.5rem 1rem;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+
+.pestanas a.activa {
+  color: var(--secondary);
+  border-bottom-color: var(--secondary);
+}
+
+.encabezado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.subtitulo,
+.estado {
+  color: var(--text-secondary);
+}
+
+.estado {
+  text-align: center;
+}
+
+.formulario h2 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.oculto {
+  display: none;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.usuario {
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.usuario.deshabilitado img,
+.usuario.deshabilitado .datos {
+  opacity: 0.55;
+}
+
+.usuario img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.datos span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.etiquetas {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.etiqueta.admin {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.etiqueta.baja {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.usuario .boton {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.vos {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 0 1rem;
+}
+
+@media (max-width: 640px) {
+  .usuario {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .etiquetas,
+  .usuario .boton,
+  .vos {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

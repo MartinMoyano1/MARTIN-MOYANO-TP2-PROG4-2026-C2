@@ -1,19 +1,32 @@
-<article class="tarjeta">
+<article class="tarjeta" [class.grande]="detalle()">
   <header>
-    <img class="avatar" [src]="datos().usuario.imagenPerfil" alt="" />
+    <img class="avatar" [src]="datos().usuario.imagenPerfil" alt="" appImagenRespaldo />
     <div>
-      <strong>{{ datos().usuario.nombre }} {{ datos().usuario.apellido }}</strong>
-      <span class="meta">
-        &#64;{{ datos().usuario.nombreUsuario }} · {{ datos().createdAt | date: "d 'de' MMMM, HH:mm" }}
+      <strong>{{ datos().usuario | nombreCompleto }}</strong>
+      <span class="meta" [title]="datos().createdAt | date: 'dd/MM/yyyy HH:mm'">
+        &#64;{{ datos().usuario.nombreUsuario }} · {{ datos().createdAt | tiempoRelativo }}
       </span>
     </div>
 
-    @if (esMia()) {
-      <button class="eliminar" (click)="eliminar()" title="Eliminar publicación">Eliminar</button>
+    @if (puedeEliminar()) {
+      <button
+        class="eliminar"
+        [class.admin]="!esMia()"
+        (click)="eliminar()"
+        [title]="esMia() ? 'Eliminar publicación' : 'Dar de baja (administrador)'"
+      >
+        {{ esMia() ? 'Eliminar' : 'Dar de baja' }}
+      </button>
     }
   </header>
 
-  <h3>{{ datos().titulo }}</h3>
+  @if (detalle()) {
+    <h1>{{ datos().titulo }}</h1>
+  } @else {
+    <h3>
+      <a [routerLink]="['/publicaciones', datos()._id]">{{ datos().titulo }}</a>
+    </h3>
+  }
   <p class="mensaje">{{ datos().mensaje }}</p>
 
   @if (datos().imagenUrl) {
@@ -31,5 +44,9 @@
       <span class="corazon">{{ meGustaDado() ? '♥' : '♡' }}</span>
       {{ datos().cantidadMeGusta }} me gusta
     </button>
+
+    @if (!detalle()) {
+      <a class="ver-comentarios" [routerLink]="['/publicaciones', datos()._id]">💬 Ver y comentar</a>
+    }
   </footer>
 </article>

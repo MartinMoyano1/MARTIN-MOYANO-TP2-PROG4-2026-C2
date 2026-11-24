@@ -1,0 +1,19 @@
+<form class="selector" (ngSubmit)="aplicar()">
+  <div class="campo">
+    <label [for]="idBase() + '-desde'">Desde</label>
+    <input class="entrada" type="date" [id]="idBase() + '-desde'" name="desde" [ngModel]="desde()" (ngModelChange)="desde.set($event)" />
+  </div>
+  <div class="campo">
+    <label [for]="idBase() + '-hasta'">Hasta</label>
+    <input class="entrada" type="date" [id]="idBase() + '-hasta'" name="hasta" [ngModel]="hasta()" (ngModelChange)="hasta.set($event)" />
+  </div>
+  <button class="boton boton-primario" type="submit">Ver</button>
+  <div class="rapidos">
+    <button type="button" (click)="ultimosDias(7)">7 días</button>
+    <button type="button" (click)="ultimosDias(30)">30 días</button>
+    <button type="button" (click)="ultimosDias(365)">1 año</button>
+  </div>
+  @if (error()) {
+    <span class="mensaje-error">{{ error() }}</span>
+  }
+</form>

@@ -1,0 +1,83 @@
+<section class="contenedor aparecer">
+  <a class="volver" routerLink="/publicaciones">← Volver a publicaciones</a>
+
+  @if (error()) {
+    <div class="tarjeta estado">
+      <span class="icono">📭</span>
+      <h2>{{ error() }}</h2>
+      <a class="boton boton-primario" routerLink="/publicaciones">Ir a publicaciones</a>
+    </div>
+  } @else if (publicacion(); as publicacion) {
+    <app-publicacion [publicacion]="publicacion" [detalle]="true" (eliminada)="alEliminar()" />
+
+    <section class="tarjeta comentarios" aria-labelledby="titulo-comentarios">
+      <h2 id="titulo-comentarios">Comentarios · {{ totalComentarios() | plural: 'comentario' }}</h2>
+
+      <form class="nuevo" [formGroup]="formulario" (ngSubmit)="comentar()">
+        <label for="nuevo-comentario" class="oculto">Escribí un comentario</label>
+        <textarea
+          id="nuevo-comentario"
+          class="entrada"
+          formControlName="mensaje"
+          placeholder="Escribí un comentario..."
+          maxlength="500"
+          [class.invalida]="nuevoComentario.invalid && nuevoComentario.touched"
+        ></textarea>
+        <div class="acciones">
+          @if (nuevoComentario.invalid && nuevoComentario.touched) {
+            <span class="mensaje-error">El comentario no puede estar vacío</span>
+          }
+          <span class="contador">{{ nuevoComentario.value.length }}/500</span>
+          <button class="boton boton-primario" type="submit" [disabled]="enviando()">
+            {{ enviando() ? 'Enviando...' : 'Comentar' }}
+          </button>
+        </div>
+      </form>
+
+      <ol class="lista">
+        @for (comentario of comentarios(); track comentario._id) {
+          <li class="comentario">
+            <img [src]="comentario.usuario.imagenPerfil" alt="" appImagenRespaldo />
+            <div class="cuerpo">
+              <p class="cabecera">
+                <strong>{{ comentario.usuario | nombreCompleto }}</strong>
+                <span>&#64;{{ comentario.usuario.nombreUsuario }} · {{ comentario.createdAt | tiempoRelativo }}</span>
+                @if (comentario.modificado) {
+                  <span class="editado">(editado)</span>
+                }
+              </p>
+
+              @if (editandoId() === comentario._id) {
+                <textarea class="entrada" [formControl]="textoEditado" maxlength="500" appAutoFoco></textarea>
+                <div class="acciones">
+                  @if (textoEditado.invalid) {
+                    <span class="mensaje-error">El comentario no puede estar vacío</span>
+                  }
+                  <button class="boton boton-secundario" type="button" (click)="cancelarEdicion()">Cancelar</button>
+                  <button class="boton boton-primario" type="button" (click)="guardarEdicion(comentario)">Guardar</button>
+                </div>
+              } @else {
+                <p class="texto">{{ comentario.mensaje }}</p>
+                @if (comentario.usuario._id === miId()) {
+                  <button class="editar" type="button" (click)="empezarEdicion(comentario)">Editar</button>
+                }
+              }
+            </div>
+          </li>
+        } @empty {
+          @if (!cargandoComentarios()) {
+            <li class="vacio">Todavía no hay comentarios. ¡Sé el primero!</li>
+          }
+        }
+      </ol>
+
+      @if (hayMas()) {
+        <button class="boton boton-secundario mas" (click)="cargarMas()" [disabled]="cargandoComentarios()">
+          {{ cargandoComentarios() ? 'Cargando...' : 'Cargar más comentarios' }}
+        </button>
+      }
+    </section>
+  } @else {
+    <p class="cargando">Cargando publicación...</p>
+  }
+</section>

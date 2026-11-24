@@ -1,0 +1,58 @@
+.contenedor {
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pestanas {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pestanas a {
+  padding: 0.5rem 1rem;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+
+.pestanas a.activa {
+  color: var(--secondary);
+  border-bottom-color: var(--secondary);
+}
+
+.subtitulo,
+.vacio {
+  color: var(--text-secondary);
+}
+
+.vacio {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.grafico {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.grafico header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.grafico h2 {
+  font-size: 1.25rem;
+}
+
+.total {
+  color: var(--secondary);
+  font-weight: 600;
+}

@@ -1,14 +1,18 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IPublicacion } from '../../interfaces/publicacion';
 import { Auth } from '../../services/auth.service';
 import { Modal } from '../../services/modal.service';
 import { ServicioPublicaciones } from '../../services/publicaciones.service';
+import { NombreCompletoPipe } from '../../pipes/nombre-completo-pipe';
+import { TiempoRelativoPipe } from '../../pipes/tiempo-relativo-pipe';
+import { ImagenRespaldo } from '../../directives/imagen-respaldo';
 
 /** Tarjeta de UNA publicación: autor, contenido, me gusta y eliminar. */
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink, NombreCompletoPipe, TiempoRelativoPipe, ImagenRespaldo],
   selector: 'app-publicacion',
   styleUrl: './publicacion.css',
   templateUrl: './publicacion.html',
@@ -20,6 +24,9 @@ export class Publicacion {
 
   /** La publicación que recibe del componente padre */
   publicacion = input.required<IPublicacion>();
+
+  /** true en la página de detalle: se muestra grande y sin el link "Ver comentarios" */
+  detalle = input(false);
 
   /** Avisa al padre que se eliminó, para que recargue la lista */
   eliminada = output<string>();
@@ -33,6 +40,9 @@ export class Publicacion {
   private miId = computed(() => this.authS.usuarioActual()?._id);
   meGustaDado = computed(() => this.datos().meGusta.includes(this.miId() ?? ''));
   esMia = computed(() => this.datos().usuario._id === this.miId());
+
+  /** Sprint 4: el autor o un administrador pueden darla de baja */
+  puedeEliminar = computed(() => this.esMia() || this.authS.esAdmin());
 
   alternarMeGusta() {
     if (this.procesando()) return; // evita doble click
@@ -56,13 +66,17 @@ export class Publicacion {
   }
 
   eliminar() {
+    const mensaje = this.esMia()
+      ? `"${this.datos().titulo}" dejará de estar visible para todos.`
+      : `Vas a dar de baja "${this.datos().titulo}" de @${this.datos().usuario.nombreUsuario} como administrador. La publicación y sus comentarios dejarán de estar disponibles.`;
+
     this.modalS.confirmar(
       '¿Eliminar publicación?',
-      `"${this.datos().titulo}" dejará de estar visible para todos.`,
+      mensaje,
       () => {
         this.servicio.eliminar(this.datos()._id).subscribe({
           next: () => {
-            this.modalS.exito('Publicación eliminada', 'Tu publicación se eliminó correctamente.');
+            this.modalS.exito('Publicación eliminada', 'La publicación se eliminó correctamente.');
             this.eliminada.emit(this.datos()._id);
           },
           error: (err: HttpErrorResponse) => this.modalS.errorHttp('No se pudo eliminar', err),

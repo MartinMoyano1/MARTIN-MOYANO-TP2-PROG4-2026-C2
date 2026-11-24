@@ -1,0 +1,48 @@
+/* Ocupa toda la pantalla, por encima de la barra de navegación */
+.pantalla {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--bg-main) var(--bg-gradient);
+  text-align: center;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--secondary);
+  animation: girar 0.8s linear infinite;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}

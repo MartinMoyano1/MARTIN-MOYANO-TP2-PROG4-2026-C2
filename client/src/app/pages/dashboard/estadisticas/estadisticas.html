@@ -1,0 +1,70 @@
+<section class="contenedor aparecer">
+  <nav class="pestanas" aria-label="Dashboard">
+    <a routerLink="/dashboard/usuarios" routerLinkActive="activa">Usuarios</a>
+    <a routerLink="/dashboard/estadisticas" routerLinkActive="activa">Estadísticas</a>
+  </nav>
+
+  <div>
+    <h1>Estadísticas</h1>
+    <p class="subtitulo">Elegí el lapso de tiempo de cada gráfico.</p>
+  </div>
+
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  }
+
+  <article class="tarjeta grafico">
+    <header>
+      <h2>Publicaciones por usuario</h2>
+      <span class="total">{{ totalPublicaciones() | plural: 'publicación' : 'publicaciones' }}</span>
+    </header>
+    <app-selector-rango idBase="publicaciones" (cambio)="cargarPublicaciones($event)" />
+    @if (publicaciones().valores.length) {
+      <app-grafico
+        tipo="bar"
+        nombreSerie="Publicaciones"
+        descripcion="Gráfico de barras: publicaciones por usuario"
+        [etiquetas]="publicaciones().etiquetas"
+        [valores]="publicaciones().valores"
+      />
+    } @else {
+      <p class="vacio">No hay publicaciones en este lapso.</p>
+    }
+  </article>
+
+  <article class="tarjeta grafico">
+    <header>
+      <h2>Comentarios por día</h2>
+      <span class="total">{{ totalComentarios() | plural: 'comentario' }}</span>
+    </header>
+    <app-selector-rango idBase="comentarios-dia" (cambio)="cargarComentariosPorDia($event)" />
+    @if (comentariosDia().valores.length) {
+      <app-grafico
+        tipo="line"
+        nombreSerie="Comentarios"
+        descripcion="Gráfico de líneas: comentarios realizados por día"
+        [etiquetas]="comentariosDia().etiquetas"
+        [valores]="comentariosDia().valores"
+      />
+    }
+  </article>
+
+  <article class="tarjeta grafico">
+    <header>
+      <h2>Comentarios por publicación</h2>
+      <span class="total">{{ totalComentariosPublicacion() | plural: 'comentario' }}</span>
+    </header>
+    <app-selector-rango idBase="comentarios-publicacion" (cambio)="cargarComentariosPorPublicacion($event)" />
+    @if (comentariosPublicacion().valores.length) {
+      <app-grafico
+        tipo="doughnut"
+        nombreSerie="Comentarios"
+        descripcion="Gráfico de torta: comentarios en cada publicación"
+        [etiquetas]="comentariosPublicacion().etiquetas"
+        [valores]="comentariosPublicacion().valores"
+      />
+    } @else {
+      <p class="vacio">No hay comentarios en este lapso.</p>
+    }
+  </article>
+</section>

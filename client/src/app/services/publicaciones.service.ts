@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { environment } from '../../environments/environment';
 import {
+  IComentario,
   IPublicacion,
   Orden,
   RespuestaComentarios,
@@ -40,9 +41,25 @@ export class ServicioPublicaciones {
     return this.http.delete<IPublicacion>(`${URL}/${id}/me-gusta`);
   }
 
+  /** Una publicación (página de detalle, Sprint 3) */
+  obtener(id: string) {
+    return this.http.get<IPublicacion>(`${URL}/${id}`);
+  }
+
   comentarios(id: string, offset = 0, limit = 5) {
     return this.http.get<RespuestaComentarios>(`${URL}/${id}/comentarios`, {
       params: { offset, limit },
+    });
+  }
+
+  comentar(id: string, mensaje: string) {
+    return this.http.post<IComentario>(`${URL}/${id}/comentarios`, { mensaje });
+  }
+
+  /** Solo el autor puede editar; el back lo marca como modificado */
+  editarComentario(idComentario: string, mensaje: string) {
+    return this.http.put<IComentario>(`${environment.API_URL}/comentarios/${idComentario}`, {
+      mensaje,
     });
   }
 }
