@@ -1,4 +1,4 @@
-export const DURACION_TOKEN_SEGUNDOS = 60 * 15; // el token vence a los 15 minutos
+export const DURACION_TOKEN_SEGUNDOS = 60 * 2; // el token vence a los 2 minutos (prueba)
 
 export function obtenerSecretoJwt(): string {
   const secreto = process.env.JWT_SECRET;

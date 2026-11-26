@@ -3,6 +3,7 @@ import { getModelToken } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 import { crearApp, IMAGEN, registrarUsuario } from './crear-app.js';
 import { Usuario } from '../src/usuarios/entities/usuario.entity.js';
+import { DURACION_TOKEN_SEGUNDOS } from '../src/auth/jwt.config.js';
 
 describe('Sprint 3 y 4: autorizar, refrescar, administración y estadísticas (e2e)', () => {
   let server: any;
@@ -60,7 +61,7 @@ describe('Sprint 3 y 4: autorizar, refrescar, administración y estadísticas (e
       expect(payload.sub).toBe(ana.usuario._id);
       expect(payload.nombreUsuario).toBe('ana');
       expect(payload.perfil).toBe('usuario');
-      expect(payload.exp - payload.iat).toBe(15 * 60);
+      expect(payload.exp - payload.iat).toBe(DURACION_TOKEN_SEGUNDOS);
       await request(server).post('/auth/autorizar').set(auth(res.body.token)).expect(200);
     });
   });
