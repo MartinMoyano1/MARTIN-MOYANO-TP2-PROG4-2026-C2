@@ -20,10 +20,6 @@
   color: var(--text-secondary);
 }
 
-.icono {
-  font-size: 2.2rem;
-}
-
 .comentarios {
   display: flex;
   flex-direction: column;
@@ -98,13 +94,13 @@
   font-size: 0.88rem;
 }
 
-.cabecera span {
+.cabecera span,
+.cabecera time {
   color: var(--text-muted);
 }
 
 .editado {
   font-style: italic;
-  color: var(--secondary) !important;
 }
 
 .texto {

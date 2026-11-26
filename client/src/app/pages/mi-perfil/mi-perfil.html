@@ -1,4 +1,4 @@
-<section class="contenedor aparecer">
+<section class="contenedor">
   @if (authS.usuarioActual(); as usuario) {
     <article class="tarjeta perfil">
       <img [src]="usuario.imagenPerfil" [alt]="'Foto de ' + usuario.nombre" />
@@ -8,7 +8,7 @@
         <p class="usuario">&#64;{{ usuario.nombreUsuario }}</p>
         <span class="etiqueta">{{ usuario.perfil }}</span>
         @if (!editando()) {
-          <button class="boton boton-secundario editar" (click)="editando.set(true)">✎ Editar perfil</button>
+          <button class="boton boton-secundario editar" (click)="editando.set(true)">Editar perfil</button>
         }
       </div>
 

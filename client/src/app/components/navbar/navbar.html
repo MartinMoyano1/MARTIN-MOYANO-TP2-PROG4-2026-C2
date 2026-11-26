@@ -1,7 +1,7 @@
 <header>
   <a class="marca" routerLink="/publicaciones">
     <img src="favicon.png" alt="" />
-    <span>Camaradas</span>
+    <span>camaradas</span>
   </a>
 
   <nav>
@@ -15,7 +15,7 @@
         [class.por-vencer]="porVencer()"
         title="Tiempo que le queda a tu sesión (el token dura 15 minutos)"
       >
-        ⏱ {{ restante() }}
+        Sesión {{ restante() }}
       </span>
 
       <button class="usuario" (click)="authS.cerrarSesion()" title="Cerrar sesión">

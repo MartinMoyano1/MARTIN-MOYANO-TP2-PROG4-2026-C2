@@ -3,9 +3,9 @@ import { Chart, ChartType, registerables } from 'chart.js';
 
 Chart.register(...registerables);
 
-const COLORES = ['#45b85c', '#4fc3f7', '#ffb74d', '#e57373', '#ba68c8', '#aed581', '#90a4ae', '#f06292', '#4db6ac', '#fff176'];
-const TEXTO = '#c5d1c5';
-const GRILLA = 'rgba(255, 255, 255, 0.08)';
+const COLORES = ['#4b5a2a', '#b98a1b', '#5b7083', '#a4462e', '#8fa36b', '#c9b27c', '#3f7f7a', '#7a5c7e', '#2f3527', '#d0a650'];
+const TEXTO = '#4a5142';
+const GRILLA = 'rgba(30, 34, 25, 0.08)';
 
 /**
  * Gráfico reutilizable hecho con Chart.js (Sprint 4).
@@ -43,12 +43,12 @@ export class Grafico implements OnDestroy {
             {
               label: this.nombreSerie(),
               data: this.valores(),
-              backgroundColor: tipo === 'line' ? 'rgba(69, 184, 92, 0.2)' : COLORES,
-              borderColor: circular ? '#121a12' : tipo === 'line' ? COLORES[0] : 'transparent',
+              backgroundColor: tipo === 'line' ? 'rgba(75, 90, 42, 0.12)' : COLORES,
+              borderColor: circular ? '#ffffff' : tipo === 'line' ? COLORES[0] : 'transparent',
               borderWidth: 2,
               fill: tipo === 'line',
               tension: 0.3,
-              borderRadius: tipo === 'bar' ? 6 : 0,
+              borderRadius: tipo === 'bar' ? 3 : 0,
             },
           ],
         },

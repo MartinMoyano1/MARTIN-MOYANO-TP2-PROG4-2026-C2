@@ -8,31 +8,33 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background: var(--bg-main) var(--bg-gradient);
+  background: var(--oliva);
+  color: #f1f3ec;
   text-align: center;
 }
 
 .logo {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
+  width: 72px;
+  height: 72px;
 }
 
 .spinner {
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 4px solid var(--border-color);
-  border-top-color: var(--secondary);
+  border: 3px solid rgba(241, 243, 236, 0.3);
+  border-top-color: var(--laton);
   animation: girar 0.8s linear infinite;
 }
 
 h1 {
-  font-size: 1.6rem;
+  font-family: var(--font-marca);
+  font-size: 2.2rem;
+  line-height: 1;
 }
 
 p {
-  color: var(--text-secondary);
+  color: #dfe3d6;
 }
 
 @keyframes girar {

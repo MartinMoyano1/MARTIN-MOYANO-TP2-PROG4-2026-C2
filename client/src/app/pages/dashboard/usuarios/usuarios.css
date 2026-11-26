@@ -14,13 +14,15 @@
 .pestanas a {
   padding: 0.5rem 1rem;
   color: var(--text-secondary);
-  border-bottom: 2px solid transparent;
-  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: -1px;
 }
 
 .pestanas a.activa {
-  color: var(--secondary);
-  border-bottom-color: var(--secondary);
+  color: var(--text-primary);
+  border-bottom-color: var(--laton);
 }
 
 .encabezado {
@@ -98,18 +100,18 @@
   font-size: 0.75rem;
   text-transform: capitalize;
   padding: 0.15rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--papel);
   color: var(--text-secondary);
 }
 
 .etiqueta.admin {
-  border-color: var(--secondary);
-  color: var(--secondary);
+  background: var(--oliva);
+  color: #ffffff;
 }
 
 .etiqueta.baja {
-  border-color: var(--error);
+  background: var(--error-glow);
   color: var(--error);
 }
 

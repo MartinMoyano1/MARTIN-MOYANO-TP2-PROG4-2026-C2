@@ -10,8 +10,7 @@
   height: 120px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--primary);
-  box-shadow: 0 0 24px var(--primary-glow);
+  border: 1px solid var(--border-color);
 }
 
 .usuario,
@@ -25,9 +24,9 @@ dt,
   display: inline-block;
   margin-top: 0.4rem;
   padding: 0.1rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--primary);
-  color: var(--secondary);
+  border-radius: var(--radius-sm);
+  background: var(--papel);
+  color: var(--text-secondary);
   font-size: 0.8rem;
 }
 

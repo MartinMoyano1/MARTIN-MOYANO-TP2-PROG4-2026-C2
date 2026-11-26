@@ -3,18 +3,11 @@
     <div
       role="dialog"
       aria-modal="true"
+      aria-labelledby="modal-titulo"
       [class]="'modal tarjeta ' + modal.tipo"
       (click)="$event.stopPropagation()"
     >
-      <div class="icono">
-        @switch (modal.tipo) {
-          @case ('exito') { ✓ }
-          @case ('error') { ! }
-          @case ('confirmar') { ? }
-          @default { i }
-        }
-      </div>
-      <h3>{{ modal.titulo }}</h3>
+      <h3 id="modal-titulo">{{ modal.titulo }}</h3>
       <p>{{ modal.mensaje }}</p>
 
       <div class="acciones">

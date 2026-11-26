@@ -1,9 +1,11 @@
-<section class="pantalla-centrada aparecer">
+<section class="pantalla-centrada">
   <div class="tarjeta">
     <header>
       <img src="favicon.png" alt="" />
-      <h1>Camaradas</h1>
-      <p>Ingresá a tu cuenta</p>
+      <div>
+        <h1>camaradas</h1>
+        <p>Ingresá con tu cuenta</p>
+      </div>
     </header>
 
     <form [formGroup]="formulario" (ngSubmit)="ingresar()" novalidate>
@@ -28,6 +30,6 @@
       </button>
     </form>
 
-    <p class="pie">¿No tenés cuenta? <a routerLink="/auth/register">Registrate</a></p>
+    <p class="pie">¿Todavía no tenés cuenta? <a routerLink="/auth/register">Registrate</a></p>
   </div>
 </section>

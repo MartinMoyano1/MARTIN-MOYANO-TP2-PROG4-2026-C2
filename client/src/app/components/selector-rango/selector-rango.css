@@ -12,7 +12,6 @@
 
 .entrada {
   padding: 0.55rem 0.8rem;
-  color-scheme: dark;
 }
 
 .boton {
@@ -28,16 +27,16 @@
   background: transparent;
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  border-radius: 999px;
-  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem;
   font-family: var(--font-body);
   font-size: 0.8rem;
   cursor: pointer;
 }
 
 .rapidos button:hover {
-  border-color: var(--secondary);
-  color: var(--secondary);
+  border-color: var(--tinta);
+  color: var(--text-primary);
 }
 
 .mensaje-error {

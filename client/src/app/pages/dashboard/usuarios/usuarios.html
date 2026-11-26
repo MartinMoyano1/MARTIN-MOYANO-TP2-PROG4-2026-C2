@@ -1,4 +1,4 @@
-<section class="contenedor aparecer">
+<section class="contenedor">
   <nav class="pestanas" aria-label="Dashboard">
     <a routerLink="/dashboard/usuarios" routerLinkActive="activa">Usuarios</a>
     <a routerLink="/dashboard/estadisticas" routerLinkActive="activa">Estadísticas</a>
@@ -8,11 +8,11 @@
     <div>
       <h1>Usuarios</h1>
       <p class="subtitulo">
-        {{ usuarios().length | plural: 'usuario' }} · {{ habilitados() | plural: 'habilitado' }}
+        {{ usuarios().length | plural: 'usuario' }}, {{ habilitados() | plural: 'habilitado' }}
       </p>
     </div>
     <button class="boton boton-primario" (click)="mostrarFormulario.set(!mostrarFormulario())">
-      {{ mostrarFormulario() ? 'Cerrar formulario' : '+ Nuevo usuario' }}
+      {{ mostrarFormulario() ? 'Cerrar formulario' : 'Nuevo usuario' }}
     </button>
   </div>
 
@@ -42,8 +42,9 @@
           <img [src]="usuario.imagenPerfil" alt="" appImagenRespaldo />
           <div class="datos">
             <strong>{{ usuario | nombreCompleto }}</strong>
-            <span>&#64;{{ usuario.nombreUsuario }} · {{ usuario.correo }}</span>
-            <span class="alta">Alta: {{ usuario.createdAt | date: 'dd/MM/yyyy' }}</span>
+            <span>&#64;{{ usuario.nombreUsuario }}</span>
+            <span>{{ usuario.correo }}</span>
+            <span class="alta">Registrado el {{ usuario.createdAt | date: 'dd/MM/yyyy' }}</span>
           </div>
           <div class="etiquetas">
             <span class="etiqueta" [class.admin]="usuario.perfil === 'administrador'">{{ usuario.perfil }}</span>

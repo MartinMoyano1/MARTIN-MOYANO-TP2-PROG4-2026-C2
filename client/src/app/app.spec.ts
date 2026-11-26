@@ -25,6 +25,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.marca')?.textContent).toContain('Camaradas');
+    expect(compiled.querySelector('.marca')?.textContent).toContain('camaradas');
   });
 });

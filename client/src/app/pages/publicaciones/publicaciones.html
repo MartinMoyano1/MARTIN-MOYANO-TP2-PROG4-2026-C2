@@ -1,4 +1,4 @@
-<section class="contenedor aparecer">
+<section class="contenedor">
   <div class="encabezado">
     <div>
       <h1>Publicaciones</h1>
@@ -19,7 +19,6 @@
 
   @if (!authS.usuarioActual()) {
     <div class="tarjeta estado">
-      <span class="icono">🔒</span>
       <h2>Iniciá sesión para ver las publicaciones</h2>
       <a class="boton boton-primario" routerLink="/auth/login">Ingresar</a>
     </div>
@@ -28,7 +27,6 @@
 
     @if (error()) {
       <div class="tarjeta estado">
-        <span class="icono">⚠️</span>
         <h2>{{ error() }}</h2>
         <button class="boton boton-secundario" (click)="cargar()">Reintentar</button>
       </div>
@@ -36,9 +34,8 @@
       <p class="cargando">Cargando publicaciones...</p>
     } @else if (publicaciones().length === 0) {
       <div class="tarjeta estado">
-        <span class="icono">📭</span>
         <h2>Todavía no hay publicaciones</h2>
-        <p>¡Sé el primero en compartir algo!</p>
+        <p>Escribí la primera desde el cuadro de arriba.</p>
       </div>
     } @else {
       <div class="lista" [class.atenuada]="cargando()">
@@ -54,7 +51,7 @@
             [disabled]="pagina() === 1 || cargando()"
             (click)="irAPagina(pagina() - 1)"
           >
-            ← Anterior
+            Anterior
           </button>
           <span>Página {{ pagina() }} de {{ totalPaginas() }}</span>
           <button
@@ -62,7 +59,7 @@
             [disabled]="pagina() === totalPaginas() || cargando()"
             (click)="irAPagina(pagina() + 1)"
           >
-            Siguiente →
+            Siguiente
           </button>
         </nav>
       }

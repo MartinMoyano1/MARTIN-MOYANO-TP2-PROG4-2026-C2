@@ -1,9 +1,8 @@
-<section class="contenedor aparecer">
-  <a class="volver" routerLink="/publicaciones">← Volver a publicaciones</a>
+<section class="contenedor">
+  <a class="volver" routerLink="/publicaciones">Volver a publicaciones</a>
 
   @if (error()) {
     <div class="tarjeta estado">
-      <span class="icono">📭</span>
       <h2>{{ error() }}</h2>
       <a class="boton boton-primario" routerLink="/publicaciones">Ir a publicaciones</a>
     </div>
@@ -11,7 +10,7 @@
     <app-publicacion [publicacion]="publicacion" [detalle]="true" (eliminada)="alEliminar()" />
 
     <section class="tarjeta comentarios" aria-labelledby="titulo-comentarios">
-      <h2 id="titulo-comentarios">Comentarios · {{ totalComentarios() | plural: 'comentario' }}</h2>
+      <h2 id="titulo-comentarios">{{ totalComentarios() | plural: 'comentario' }}</h2>
 
       <form class="nuevo" [formGroup]="formulario" (ngSubmit)="comentar()">
         <label for="nuevo-comentario" class="oculto">Escribí un comentario</label>
@@ -41,7 +40,8 @@
             <div class="cuerpo">
               <p class="cabecera">
                 <strong>{{ comentario.usuario | nombreCompleto }}</strong>
-                <span>&#64;{{ comentario.usuario.nombreUsuario }} · {{ comentario.createdAt | tiempoRelativo }}</span>
+                <span>&#64;{{ comentario.usuario.nombreUsuario }}</span>
+                <time [attr.datetime]="comentario.createdAt">{{ comentario.createdAt | tiempoRelativo }}</time>
                 @if (comentario.modificado) {
                   <span class="editado">(editado)</span>
                 }
@@ -66,7 +66,7 @@
           </li>
         } @empty {
           @if (!cargandoComentarios()) {
-            <li class="vacio">Todavía no hay comentarios. ¡Sé el primero!</li>
+            <li class="vacio">Todavía no hay comentarios.</li>
           }
         }
       </ol>

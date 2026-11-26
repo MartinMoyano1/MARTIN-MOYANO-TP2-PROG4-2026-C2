@@ -23,16 +23,19 @@ header > div {
 }
 
 .avatar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--primary);
+  border: 1px solid var(--border-color);
 }
 
 .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
 }
 
 h3 {
@@ -71,8 +74,8 @@ button {
   gap: 0.4rem;
   background: transparent;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
-  padding: 0.35rem 1rem;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.85rem;
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
@@ -114,6 +117,7 @@ button {
 
 h3 a {
   color: var(--text-primary);
+  text-decoration: none;
 }
 
 h3 a:hover {
@@ -148,5 +152,5 @@ footer {
 .grande .imagen {
   max-height: 640px;
   object-fit: contain;
-  background: var(--input-bg);
+  background: var(--papel);
 }

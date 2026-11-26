@@ -14,13 +14,15 @@
 .pestanas a {
   padding: 0.5rem 1rem;
   color: var(--text-secondary);
-  border-bottom: 2px solid transparent;
-  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: -1px;
 }
 
 .pestanas a.activa {
-  color: var(--secondary);
-  border-bottom-color: var(--secondary);
+  color: var(--text-primary);
+  border-bottom-color: var(--laton);
 }
 
 .subtitulo,
@@ -53,6 +55,6 @@
 }
 
 .total {
-  color: var(--secondary);
+  color: var(--text-secondary);
   font-weight: 600;
 }

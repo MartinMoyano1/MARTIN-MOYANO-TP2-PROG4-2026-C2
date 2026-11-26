@@ -1,33 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Stardos+Stencil:wght@700&display=swap');
 
+/*
+ * Identidad de Camaradas: toma el verde oliva del logo (estilo esténcil militar).
+ * Fondo claro, tarjetas blancas con borde fino, oliva para la marca y las acciones
+ * principales, y latón solo para marcar lo que está activo.
+ */
 :root {
-  --bg-main: hsl(120, 12%, 5%);
-  --bg-gradient: radial-gradient(circle at 50% 0%, hsl(125, 18%, 10%) 0%, hsl(120, 12%, 5%) 100%);
-  --card-bg: hsla(120, 12%, 9%, 0.8);
-  --input-bg: hsla(120, 14%, 4%, 0.6);
-  --border-color: hsla(120, 15%, 22%, 0.5);
+  /* Colores base */
+  --oliva: #4b5a2a;
+  --oliva-oscuro: #38441e;
+  --laton: #b98a1b;
+  --tinta: #1e2219;
+  --papel: #eceee8;
 
-  --primary: hsl(120, 45%, 42%);
-  --primary-glow: hsla(120, 45%, 42%, 0.35);
-  --primary-hover: hsl(120, 45%, 50%);
-  --secondary: hsl(142, 65%, 48%);
-  --secondary-hover: hsl(142, 65%, 55%);
-  --accent-gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  /* Nombres que usan los componentes */
+  --bg-main: var(--papel);
+  --bg-gradient: none;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  --border-color: #d5d9ce;
 
-  --text-primary: hsl(120, 10%, 95%);
-  --text-secondary: hsl(120, 8%, 78%);
-  --text-muted: hsl(120, 6%, 58%);
+  --primary: var(--oliva);
+  --primary-hover: var(--oliva-oscuro);
+  --primary-glow: rgba(75, 90, 42, 0.18);
+  --secondary: #46601f;
+  --secondary-hover: #2f4313;
+  --accent-gradient: var(--oliva);
 
-  --success: hsl(142, 72%, 45%);
-  --error: hsl(350, 85%, 62%);
-  --error-glow: hsla(350, 85%, 58%, 0.25);
+  --text-primary: var(--tinta);
+  --text-secondary: #4a5142;
+  --text-muted: #6e7566;
 
-  --shadow-md: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
-  --font-title: 'Outfit', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --success: #2e6b3a;
+  --error: #b3261e;
+  --error-glow: rgba(179, 38, 30, 0.14);
+
+  --shadow-md: 0 6px 24px rgba(30, 34, 25, 0.16);
+  --font-title: 'Public Sans', system-ui, sans-serif;
+  --font-body: 'Public Sans', system-ui, sans-serif;
+  --font-marca: 'Stardos Stencil', 'Public Sans', sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
 * {
@@ -37,23 +51,33 @@
 }
 
 body {
-  background: var(--bg-main) var(--bg-gradient) fixed;
+  background: var(--bg-main);
   color: var(--text-primary);
   font-family: var(--font-body);
+  font-size: 1rem;
   min-height: 100vh;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-title);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75rem;
 }
 
 a {
   color: var(--secondary);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
   transition: var(--transition);
 }
 
@@ -61,34 +85,37 @@ a:hover {
   color: var(--secondary-hover);
 }
 
+:focus-visible {
+  outline: 2px solid var(--laton);
+  outline-offset: 2px;
+}
+
 /* ---------- Tarjeta ---------- */
 .tarjeta {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  backdrop-filter: blur(16px);
   border-radius: var(--radius-md);
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
 }
 
 /* ---------- Formularios ---------- */
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .campo label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .entrada {
   width: 100%;
-  padding: 0.8rem 1.1rem;
+  padding: 0.65rem 0.8rem;
   background: var(--input-bg);
-  border: 1px solid var(--border-color);
+  border: 1px solid #c3c8ba;
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -97,13 +124,13 @@ a:hover {
 }
 
 .entrada::placeholder {
-  color: var(--text-muted);
+  color: #9097a0;
 }
 
 .entrada:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px var(--primary-glow);
+  box-shadow: 0 0 0 3px var(--primary-glow);
 }
 
 .entrada.invalida {
@@ -118,8 +145,7 @@ textarea.entrada {
 
 .mensaje-error {
   color: var(--error);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.85rem;
 }
 
 /* ---------- Botones ---------- */
@@ -128,10 +154,11 @@ textarea.entrada {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.6rem;
-  font-family: var(--font-title);
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
+  text-decoration: none;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
@@ -144,46 +171,37 @@ textarea.entrada {
 }
 
 .boton-primario {
-  background: var(--accent-gradient);
-  color: white;
-  box-shadow: 0 4px 15px -3px var(--primary-glow);
+  background: var(--primary);
+  color: #ffffff;
 }
 
 .boton-primario:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px -2px var(--primary-glow);
+  background: var(--primary-hover);
+  color: #ffffff;
 }
 
 .boton-secundario {
-  background: transparent;
-  border-color: var(--border-color);
+  background: #ffffff;
+  border-color: #c3c8ba;
   color: var(--text-primary);
 }
 
 .boton-secundario:hover:not(:disabled) {
-  border-color: var(--text-secondary);
+  border-color: var(--tinta);
+  color: var(--text-primary);
 }
 
 /* ---------- Páginas ---------- */
 .contenedor {
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 2rem 1.25rem 3rem;
 }
 
 .pantalla-centrada {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 60px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem 1.25rem;
-}
-
-.aparecer {
-  animation: aparecer 0.35s ease both;
-}
-
-@keyframes aparecer {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
 }

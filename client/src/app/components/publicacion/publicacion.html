@@ -3,8 +3,11 @@
     <img class="avatar" [src]="datos().usuario.imagenPerfil" alt="" appImagenRespaldo />
     <div>
       <strong>{{ datos().usuario | nombreCompleto }}</strong>
-      <span class="meta" [title]="datos().createdAt | date: 'dd/MM/yyyy HH:mm'">
-        &#64;{{ datos().usuario.nombreUsuario }} · {{ datos().createdAt | tiempoRelativo }}
+      <span class="meta">
+        <span>&#64;{{ datos().usuario.nombreUsuario }}</span>
+        <time [attr.datetime]="datos().createdAt" [title]="datos().createdAt | date: 'dd/MM/yyyy HH:mm'">
+          {{ datos().createdAt | tiempoRelativo }}
+        </time>
       </span>
     </div>
 
@@ -46,7 +49,7 @@
     </button>
 
     @if (!detalle()) {
-      <a class="ver-comentarios" [routerLink]="['/publicaciones', datos()._id]">💬 Ver y comentar</a>
+      <a class="ver-comentarios" [routerLink]="['/publicaciones', datos()._id]">Comentarios</a>
     }
   </footer>
 </article>
