@@ -17,7 +17,7 @@ Aplicación dividida en dos proyectos:
 
 ### Sprint 2
 - **Publicaciones**: listado ordenado por fecha o por cantidad de me gusta, paginado; cada publicación es un componente; dar y quitar me gusta; eliminar mis publicaciones; crear publicaciones con imagen opcional.
-- **Mi perfil**: datos del usuario, foto y últimas 3 publicaciones con sus comentarios.
+- **Mi perfil**: datos del usuario, foto y últimas 3 publicaciones con sus comentarios. Botón **Editar perfil** (nombre, apellido, fecha de nacimiento, descripción y foto).
 - **Back**: alta de publicaciones, listado con orden, filtro por usuario y paginación (offset/limit), baja lógica (autor o administrador), me gusta (uno por usuario) y comentarios.
 - **Extras**: health check (`/health`), límite de pedidos (ThrottlerModule), logger con interceptor y barra de carga global.
 
@@ -42,6 +42,7 @@ Aplicación dividida en dos proyectos:
 | POST | `/auth/registro` | Registro (multipart, campo `imagenPerfil`) | 201 · 400 · 409 |
 | POST | `/auth/login` | `{ identificador, contrasena }` | 200 · 400 · 401 |
 | GET | `/usuarios/me` | Mis datos | 200 · 401 |
+| PATCH | `/usuarios/me` | Editar mi perfil (multipart, `imagenPerfil` opcional) | 200 · 400 · 401 |
 | GET | `/publicaciones?orden=fecha\|meGusta&usuario=&offset=&limit=` | Listado paginado | 200 · 400 · 401 |
 | POST | `/publicaciones` | Alta (multipart: `titulo`, `mensaje`, `imagen?`) | 201 · 400 · 401 |
 | GET | `/publicaciones/:id` | Una publicación | 200 · 400 · 404 |

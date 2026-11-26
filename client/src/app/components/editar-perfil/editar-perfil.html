@@ -1,0 +1,40 @@
+<form class="tarjeta" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+  <h2>Editar perfil</h2>
+
+  <div class="foto">
+    <img [src]="vistaPrevia()" alt="Vista previa de la foto de perfil" appImagenRespaldo />
+    <label class="boton boton-secundario" for="foto-editar">Cambiar foto</label>
+    <input id="foto-editar" type="file" accept="image/*" (change)="seleccionarImagen($event)" />
+    @if (errorImagen()) {
+      <span class="mensaje-error">{{ errorImagen() }}</span>
+    }
+  </div>
+
+  <div class="fila">
+    <app-campo-input idCampo="editar-nombre" label="Nombre" [control]="formulario.controls.nombre" />
+    <app-campo-input idCampo="editar-apellido" label="Apellido" [control]="formulario.controls.apellido" />
+  </div>
+
+  <app-campo-input
+    idCampo="editar-fecha"
+    label="Fecha de nacimiento"
+    type="date"
+    [control]="formulario.controls.fechaNacimiento"
+  />
+
+  <app-campo-input
+    idCampo="editar-descripcion"
+    label="Descripción breve"
+    type="textarea"
+    [control]="formulario.controls.descripcion"
+  />
+
+  <p class="aviso">El correo y el nombre de usuario no se pueden cambiar porque son tus datos para ingresar.</p>
+
+  <div class="acciones">
+    <button class="boton boton-secundario" type="button" (click)="cancelado.emit()">Cancelar</button>
+    <button class="boton boton-primario" type="submit" [disabled]="guardando()">
+      {{ guardando() ? 'Guardando...' : 'Guardar cambios' }}
+    </button>
+  </div>
+</form>

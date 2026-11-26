@@ -73,6 +73,12 @@ export class Auth {
       .pipe(tap(({ token }) => this.guardarToken(token)));
   }
 
+  /** Después de editar el perfil: actualiza los datos guardados (navbar, Mi perfil...). */
+  actualizarUsuario(usuario: IUsuario) {
+    localStorage.setItem('usuario', JSON.stringify(usuario));
+    this.usuarioActual.set(usuario);
+  }
+
   cerrarSesion() {
     this.limpiarSesion();
     this.router.navigateByUrl('/auth/login');

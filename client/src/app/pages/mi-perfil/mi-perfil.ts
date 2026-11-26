@@ -4,6 +4,8 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin, map, of, switchMap } from 'rxjs';
 import { Publicacion } from '../../components/publicacion/publicacion';
+import { EditarPerfil } from '../../components/editar-perfil/editar-perfil';
+import IUsuario from '../../interfaces/usuario';
 import { IComentario, IPublicacion } from '../../interfaces/publicacion';
 import { Auth } from '../../services/auth.service';
 import { ServicioPublicaciones } from '../../services/publicaciones.service';
@@ -15,7 +17,7 @@ interface PublicacionConComentarios {
 }
 
 @Component({
-  imports: [RouterLink, DatePipe, Publicacion],
+  imports: [RouterLink, DatePipe, Publicacion, EditarPerfil],
   selector: 'app-mi-perfil',
   styleUrl: './mi-perfil.css',
   templateUrl: './mi-perfil.html',
@@ -24,11 +26,19 @@ export class MiPerfil implements OnInit {
   authS = inject(Auth);
   private servicio = inject(ServicioPublicaciones);
 
+  editando = signal(false);
   ultimas = signal<PublicacionConComentarios[]>([]);
   cargando = signal(false);
   error = signal('');
 
   ngOnInit() {
+    this.cargarUltimas();
+  }
+
+  /** Al guardar el perfil: se actualizan los datos de la sesión y se recargan las publicaciones (nombre y foto nuevos). */
+  alGuardar(usuario: IUsuario) {
+    this.authS.actualizarUsuario(usuario);
+    this.editando.set(false);
     this.cargarUltimas();
   }
 

@@ -7,6 +7,9 @@
         <h1>{{ usuario.nombre }} {{ usuario.apellido }}</h1>
         <p class="usuario">&#64;{{ usuario.nombreUsuario }}</p>
         <span class="etiqueta">{{ usuario.perfil }}</span>
+        @if (!editando()) {
+          <button class="boton boton-secundario editar" (click)="editando.set(true)">✎ Editar perfil</button>
+        }
       </div>
 
       <p class="descripcion">{{ usuario.descripcion }}</p>
@@ -38,6 +41,15 @@
         </div>
       </dl>
     </article>
+
+    @if (editando()) {
+      <app-editar-perfil
+        class="edicion"
+        [usuario]="usuario"
+        (guardado)="alGuardar($event)"
+        (cancelado)="editando.set(false)"
+      />
+    }
 
     <h2 class="titulo-seccion">Mis últimas publicaciones</h2>
 

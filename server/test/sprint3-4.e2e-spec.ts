@@ -141,6 +141,47 @@ describe('Sprint 3 y 4: autorizar, refrescar, administración y estadísticas (e
     });
   });
 
+  describe('PATCH /usuarios/me (editar mi perfil)', () => {
+    it('sin token devuelve 401', async () => {
+      await request(server).patch('/usuarios/me').send({ nombre: 'X' }).expect(401);
+    });
+
+    it('cambia solo los campos enviados y la foto', async () => {
+      const res = await request(server)
+        .patch('/usuarios/me')
+        .set(auth(ana.token))
+        .field('nombre', 'Anita')
+        .field('descripcion', 'Nueva descripción')
+        .attach('imagenPerfil', IMAGEN, { filename: 'n.png', contentType: 'image/png' })
+        .expect(200);
+      expect(res.body.nombre).toBe('Anita');
+      expect(res.body.descripcion).toBe('Nueva descripción');
+      expect(res.body.apellido).toBe('Apellido'); // no se tocó
+      expect(res.body.imagenPerfil).toContain('perfiles');
+      expect(res.body.contrasena).toBeUndefined();
+    });
+
+    it('no permite cambiarse el perfil, el correo ni el usuario', async () => {
+      const res = await request(server)
+        .patch('/usuarios/me')
+        .set(auth(ana.token))
+        .send({ perfil: 'administrador', correo: 'otro@correo.com', nombreUsuario: 'otro' })
+        .expect(200);
+      expect(res.body.perfil).toBe('usuario');
+      expect(res.body.correo).toBe('ana@correo.com');
+      expect(res.body.nombreUsuario).toBe('ana');
+    });
+
+    it('valida los datos (400)', async () => {
+      await request(server).patch('/usuarios/me').set(auth(ana.token)).send({ nombre: '' }).expect(400);
+      await request(server)
+        .patch('/usuarios/me')
+        .set(auth(ana.token))
+        .send({ fechaNacimiento: '2999-01-01' })
+        .expect(400);
+    });
+  });
+
   describe('Baja de publicaciones por un administrador', () => {
     it('da de baja una publicación ajena y sus comentarios dejan de estar disponibles', async () => {
       const pub = await request(server)

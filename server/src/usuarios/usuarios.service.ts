@@ -10,6 +10,7 @@ import bcrypt from 'bcrypt';
 import { Usuario } from './entities/usuario.entity.js';
 import type { Perfil } from './entities/usuario.entity.js';
 import { CreateUsuarioDto } from './dto/create-usuario.dto.js';
+import { UpdateUsuarioDto } from './dto/update-usuario.dto.js';
 
 @Injectable()
 export class UsuariosService {
@@ -75,6 +76,27 @@ export class UsuariosService {
     return this.usuarioModel
       .findOne({ $or: [{ correo: valor }, { nombreUsuario: valor }] })
       .select('+contrasena');
+  }
+
+  /** Editar mi perfil: actualiza solo los campos que llegaron (y la foto, si se cambió). */
+  async actualizar(id: string, dto: UpdateUsuarioDto, imagenPerfil?: string) {
+    if (dto.fechaNacimiento && new Date(dto.fechaNacimiento) > new Date()) {
+      throw new BadRequestException('La fecha de nacimiento no puede ser posterior a hoy');
+    }
+
+    const { nombre, apellido, fechaNacimiento, descripcion } = dto;
+    const cambios = Object.fromEntries(
+      Object.entries({ nombre, apellido, fechaNacimiento, descripcion, imagenPerfil }).filter(
+        ([, valor]) => valor !== undefined,
+      ),
+    );
+
+    const usuario = await this.usuarioModel.findByIdAndUpdate(id, cambios, {
+      returnDocument: 'after',
+      runValidators: true,
+    });
+    if (!usuario) throw new NotFoundException('El usuario no existe');
+    return usuario;
   }
 
   /** Alta y baja lógica (Sprint 4). Un administrador no puede deshabilitarse a sí mismo. */

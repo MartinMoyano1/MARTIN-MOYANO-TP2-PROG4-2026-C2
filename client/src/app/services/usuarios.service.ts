@@ -10,6 +10,11 @@ const URL = `${environment.API_URL}/usuarios`;
 export class ServicioUsuarios {
   private http = inject(HttpClient);
 
+  /** Editar mi perfil: datos = FormData con los campos a cambiar y, si se cambió, imagenPerfil */
+  actualizarMiPerfil(datos: FormData) {
+    return this.http.patch<IUsuario>(`${URL}/me`, datos);
+  }
+
   listar() {
     return this.http.get<IUsuario[]>(URL);
   }

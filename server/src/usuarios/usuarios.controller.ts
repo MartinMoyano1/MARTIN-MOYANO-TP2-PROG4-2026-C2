@@ -7,6 +7,7 @@ import {
   HttpCode,
   NotFoundException,
   Param,
+  Patch,
   Post,
   UploadedFile,
   UseGuards,
@@ -16,6 +17,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
 import { UsuariosService } from './usuarios.service.js';
 import { CreateUsuarioAdminDto } from './dto/create-usuario-admin.dto.js';
+import { UpdateUsuarioDto } from './dto/update-usuario.dto.js';
 import { TokenGuard } from '../auth/token/token.guard.js';
 import { AdminGuard } from '../auth/admin.guard.js';
 import { UsuarioActual } from '../auth/usuario-actual.decorator.js';
@@ -36,6 +38,23 @@ export class UsuariosController {
     const encontrado = await this.usuariosService.findById(usuario.sub);
     if (!encontrado) throw new NotFoundException('Usuario no encontrado');
     return encontrado;
+  }
+
+  /**
+   * PATCH /usuarios/me: editar mi perfil (multipart; la foto "imagenPerfil" es opcional).
+   * Cada usuario solo puede editar el suyo: el id sale del token, no de la URL.
+   */
+  @Patch('me')
+  @UseInterceptors(FileInterceptor('imagenPerfil', OPCIONES_IMAGEN))
+  async actualizarMiPerfil(
+    @UsuarioActual() usuario: PayloadToken,
+    @Body() dto: UpdateUsuarioDto,
+    @UploadedFile() imagenPerfil?: Express.Multer.File,
+  ) {
+    const url = imagenPerfil
+      ? await this.cloudinaryService.subirImagen(imagenPerfil, 'perfiles')
+      : undefined;
+    return this.usuariosService.actualizar(usuario.sub, dto, url);
   }
 
   // ----- Dashboard (Sprint 4): solo administradores -----

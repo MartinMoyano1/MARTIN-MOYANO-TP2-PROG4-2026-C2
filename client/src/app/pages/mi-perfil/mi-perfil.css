@@ -133,3 +133,15 @@ dd {
     margin-left: 0.5rem;
   }
 }
+
+.editar {
+  display: flex;
+  margin-top: 0.75rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+}
+
+.edicion {
+  display: block;
+  margin-top: 1.5rem;
+}
